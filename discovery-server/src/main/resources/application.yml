@@ -1,0 +1,7 @@
+# Only what is needed to find the Config Server. Everything else (port, Eureka
+# settings) comes from discovery-server*.yml in the config repository.
+spring:
+  application:
+    name: discovery-server
+  config:
+    import: "configserver:${CONFIG_SERVER_URL:http://localhost:8888}"

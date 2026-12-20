@@ -1,0 +1,26 @@
+# The Config Server is the one service that cannot load its settings from the
+# Config Server, so its full configuration lives here.
+server:
+  port: 8888
+
+spring:
+  application:
+    name: config-server
+  cloud:
+    config:
+      server:
+        git:
+          uri: ${CONFIG_REPO_URI}
+          # Only needed while the config repository is private.
+          username: ${CONFIG_REPO_USERNAME:}
+          password: ${CONFIG_REPO_TOKEN:}
+          default-label: main
+          # Fail at startup, not on the first request, if the repository is unreachable.
+          clone-on-start: true
+          timeout: 10
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics

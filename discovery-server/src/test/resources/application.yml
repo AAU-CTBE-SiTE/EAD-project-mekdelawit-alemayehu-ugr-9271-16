@@ -1,0 +1,12 @@
+# Replaces the main application.yml during tests, so no Config Server is needed.
+spring:
+  application:
+    name: discovery-server
+  cloud:
+    config:
+      enabled: false
+
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false
