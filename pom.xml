@@ -21,6 +21,7 @@
     <modules>
         <module>config-server</module>
         <module>discovery-server</module>
+        <module>auth-service</module>
     </modules>
 
     <properties>
