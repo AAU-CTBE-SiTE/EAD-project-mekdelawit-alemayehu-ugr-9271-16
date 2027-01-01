@@ -2,6 +2,7 @@ package com.site.ketero.auth.user;
 
 import java.util.Locale;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,6 +26,20 @@ public class UserService {
         }
         String passwordHash = passwordEncoder.encode(password);
         User user = new User(normalizedEmail, passwordHash, fullName.trim(), Role.PATIENT);
-        return userRepository.save(user);
+        try {
+            return userRepository.saveAndFlush(user);
+        } catch (DataIntegrityViolationException ex) {
+            throw new EmailAlreadyUsedException(normalizedEmail);
+        }
+    }
+
+    @Transactional(readOnly = true)
+    public User authenticate(String email, String password) {
+        User user = userRepository.findByEmail(email.toLowerCase(Locale.ROOT))
+                .orElseThrow(InvalidCredentialsException::new);
+        if (!passwordEncoder.matches(password, user.getPasswordHash())) {
+            throw new InvalidCredentialsException();
+        }
+        return user;
     }
 }
